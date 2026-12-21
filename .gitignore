@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-test/
+.DS_Store
+
+# Build output emitted beside the manifest by `npm run build`
+extensions/*/*.js
+extensions/*/*.js.map

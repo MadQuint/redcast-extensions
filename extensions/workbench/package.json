@@ -1,0 +1,74 @@
+{
+  "name": "workbench",
+  "title": "Workbench",
+  "description": "Live Stage Board, Now focus view and menu bar for Markdown work-item folders, read straight from disk.",
+  "icon": "icon.png",
+  "author": "MadQuint",
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "tickets",
+      "title": "Live Stage Board",
+      "description": "Active work items by section with stage stepper, check status and next step",
+      "mode": "view"
+    },
+    {
+      "name": "now",
+      "title": "Now — Focus View",
+      "description": "Only the focused work item, its stage and the single next step",
+      "mode": "view"
+    },
+    {
+      "name": "menu-bar",
+      "title": "Workbench Menu Bar",
+      "description": "Focused work item and stage in the macOS menu bar",
+      "mode": "menu-bar",
+      "interval": "1m"
+    },
+    {
+      "name": "new-item",
+      "title": "New Workbench Item",
+      "description": "Create a work-item folder from the Markdown template",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "workbenchRoot",
+      "title": "Workbench root",
+      "description": "Folder holding sections/<section>/active/ (or <section>/active/)",
+      "type": "directory",
+      "required": false,
+      "default": "~/Tickets"
+    },
+    {
+      "name": "editor",
+      "title": "Editor app",
+      "description": "App used by Open in VS Code",
+      "type": "textfield",
+      "required": false,
+      "default": "Visual Studio Code"
+    },
+    {
+      "name": "terminal",
+      "title": "Terminal app",
+      "description": "App used by Open in Terminal",
+      "type": "textfield",
+      "required": false,
+      "default": "Alacritty"
+    }
+  ],
+  "scripts": {
+    "build": "esbuild src/tickets.tsx src/now.tsx src/menu-bar.tsx src/new-item.tsx --bundle --platform=node --format=cjs --target=node18 --jsx=automatic --external:@raycast/api --external:react --external:'react/*' --external:'node:*' --outdir=.",
+    "typecheck": "tsc --noEmit",
+    "test": "node test/run-tests.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "@raycast/api": "^2.18.1"
+  }
+}
